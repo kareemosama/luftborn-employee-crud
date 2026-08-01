@@ -1,4 +1,7 @@
 .app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 1rem 2rem;
   background-color: #1c2b3a;
   color: #fff;
@@ -7,6 +10,17 @@
     margin: 0;
     font-size: 1.5rem;
   }
+}
+
+.auth-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.account-name {
+  font-size: 0.9rem;
+  color: #ccc;
 }
 
 .app-content {

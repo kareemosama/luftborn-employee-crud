@@ -1,5 +1,14 @@
 <header class="app-header">
   <h1>Luftborn Employee Manager</h1>
+
+  <div class="auth-status">
+    @if (accountName()) {
+      <span class="account-name">{{ accountName() }}</span>
+      <button type="button" class="btn btn-secondary" (click)="logout()">Sign out</button>
+    } @else {
+      <button type="button" class="btn btn-primary" (click)="login()">Sign in</button>
+    }
+  </div>
 </header>
 
 <main class="app-content">

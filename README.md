@@ -85,10 +85,17 @@ For environment-specific overrides, add `appsettings.Production.json` next to `a
 ### Frontend — `public/config.json`
 
 ```json
-{ "apiBaseUrl": "http://localhost:5132/api" }
+{
+  "apiBaseUrl": "http://localhost:5132/api",
+  "auth": {
+    "clientId": "bf1f2f0c-8b12-4eb4-9dcf-121d3b0d4896",
+    "tenantId": "ab8afd04-b6c8-4c83-ad07-48126c89a372",
+    "redirectUri": "http://localhost:4200"
+  }
+}
 ```
 
-This file is copied as-is into every build output (`dist/frontend/browser/config.json`) and is fetched once at app startup before anything renders. To point the frontend at a different backend, **edit this file directly in the built output** — no rebuild required.
+This file is copied as-is into every build output (`dist/frontend/browser/config.json`) and is fetched once, before the app bootstraps (see `main.ts`). To point the frontend at a different backend or a different Entra ID app registration, **edit this file directly in the built output** — no rebuild required. `redirectUri` must exactly match a redirect URI registered on the Entra ID app (see SSO section below).
 
 ## Deploying
 
@@ -144,6 +151,25 @@ The database file is at `backend/LuftbornEmployeeApp.Api/luftborn_employees.db`.
 - Visual Studio's **SQLite/SQL Server Compact Toolbox** extension, or
 - [DB Browser for SQLite](https://sqlitebrowser.org/)
 
+## Single Sign-On (SSO)
+
+ADFS (the recommended IdP in the task brief) requires a Windows Server domain controller, which isn't available on this dev machine (Windows Home edition — no Hyper-V, no domain join). **Microsoft Entra ID** was used instead as the external identity provider — same OIDC/claims-based auth model as ADFS, just cloud-hosted and free to set up.
+
+- **Backend**: `Microsoft.Identity.Web` validates JWT bearer tokens issued by the tenant; `EmployeesController` requires `[Authorize]` + the `access_as_user` scope (see `Program.cs`, `appsettings.json` → `AzureAd` section).
+- **Frontend**: MSAL (`@azure/msal-angular`) — `MsalGuard` protects the employee routes (redirects to Microsoft login if not signed in), `MsalInterceptor` attaches the access token to API calls automatically, and `AuthService` (`core/auth/auth.service.ts`) owns login/logout and the signed-in account state, consumed by `MainLayout`.
+
+### Demo login credentials
+
+The app registration is single-tenant, so only accounts inside this specific Entra ID tenant can sign in. A dedicated demo account was created for testing:
+
+```
+URL:      http://localhost:4200  (after starting both backend and frontend)
+Username: demo@kareemosamaonsygmail.onmicrosoft.com
+Password: <shared separately — see submission email/message, not committed here>
+```
+
+On first login, Microsoft will force a password change (standard behavior for admin-set passwords) — just set a new one and continue. You may also see a one-time consent prompt for the `access_as_user` permission — accept it.
+
 ## Notes
 
-- SSO (optional task) was not implemented in this submission — the focus was a clean, well-tested CRUD implementation. See the codebase's layering (Services/Repositories with interfaces) for where JWT bearer auth + `[Authorize]` would be added if extended.
+- ADFS was substituted with Microsoft Entra ID for the reasons above — functionally equivalent for demonstrating claims-based SSO, without requiring a Windows Server domain controller.
