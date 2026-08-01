@@ -14,15 +14,23 @@ export class EmployeeList implements OnInit {
 
   readonly employees = signal<Employee[]>([]);
   readonly errorMessage = signal<string | null>(null);
+  readonly isLoading = signal(false);
 
   ngOnInit(): void {
     this.loadEmployees();
   }
 
   loadEmployees(): void {
+    this.isLoading.set(true);
     this.employeeService.getAll().subscribe({
-      next: (employees) => this.employees.set(employees),
-      error: () => this.errorMessage.set('Failed to load employees.'),
+      next: (employees) => {
+        this.employees.set(employees);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('Failed to load employees.');
+        this.isLoading.set(false);
+      },
     });
   }
 

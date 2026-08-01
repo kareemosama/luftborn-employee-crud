@@ -16,6 +16,7 @@ export class EmployeeForm implements OnInit {
   private readonly router = inject(Router);
 
   readonly isEditMode = signal(false);
+  readonly isLoading = signal(false);
   readonly errorMessage = signal<string | null>(null);
   private employeeId: number | null = null;
 
@@ -35,10 +36,17 @@ export class EmployeeForm implements OnInit {
 
     this.employeeId = Number(idParam);
     this.isEditMode.set(true);
+    this.isLoading.set(true);
 
     this.employeeService.getById(this.employeeId).subscribe({
-      next: (employee) => this.form.patchValue(employee),
-      error: () => this.errorMessage.set('Failed to load employee.'),
+      next: (employee) => {
+        this.form.patchValue(employee);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('Failed to load employee.');
+        this.isLoading.set(false);
+      },
     });
   }
 
