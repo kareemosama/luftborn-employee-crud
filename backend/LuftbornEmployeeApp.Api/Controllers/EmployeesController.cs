@@ -1,11 +1,15 @@
 using LuftbornEmployeeApp.Api.DTOs;
 using LuftbornEmployeeApp.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Web.Resource;
 
 namespace LuftbornEmployeeApp.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
+[RequiredScope("access_as_user")]
 public class EmployeesController : ControllerBase
 {
     private readonly IEmployeeService _employeeService;

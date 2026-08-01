@@ -1,6 +1,9 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
+import { buildAppConfig } from './app/app.config';
 import { App } from './app/app';
+import { RuntimeConfig } from './app/core/config/runtime-config.model';
 
-bootstrapApplication(App, appConfig)
+fetch('/config.json')
+  .then((response) => response.json())
+  .then((config: RuntimeConfig) => bootstrapApplication(App, buildAppConfig(config)))
   .catch((err) => console.error(err));
