@@ -1,0 +1,37 @@
+.error-message {
+  color: #b00020;
+}
+
+.employee-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 420px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-weight: 600;
+    color: #333;
+  }
+
+  input {
+    font-weight: 400;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+}
+
+.field-error {
+  color: #b00020;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}

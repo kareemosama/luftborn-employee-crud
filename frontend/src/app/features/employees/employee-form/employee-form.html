@@ -1,0 +1,52 @@
+<h2>{{ isEditMode() ? 'Edit Employee' : 'Add Employee' }}</h2>
+
+@if (errorMessage()) {
+  <p class="error-message">{{ errorMessage() }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="employee-form">
+  <label>
+    Name
+    <input type="text" formControlName="name" />
+    @if (form.controls.name.invalid && form.controls.name.touched) {
+      <span class="field-error">Name is required.</span>
+    }
+  </label>
+
+  <label>
+    Email
+    <input type="email" formControlName="email" />
+    @if (form.controls.email.invalid && form.controls.email.touched) {
+      <span class="field-error">A valid email is required.</span>
+    }
+  </label>
+
+  <label>
+    Department
+    <input type="text" formControlName="department" />
+    @if (form.controls.department.invalid && form.controls.department.touched) {
+      <span class="field-error">Department is required.</span>
+    }
+  </label>
+
+  <label>
+    Role
+    <input type="text" formControlName="role" />
+    @if (form.controls.role.invalid && form.controls.role.touched) {
+      <span class="field-error">Role is required.</span>
+    }
+  </label>
+
+  <label>
+    Hire Date
+    <input type="date" formControlName="hireDate" />
+    @if (form.controls.hireDate.invalid && form.controls.hireDate.touched) {
+      <span class="field-error">Hire date is required.</span>
+    }
+  </label>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+  </div>
+</form>

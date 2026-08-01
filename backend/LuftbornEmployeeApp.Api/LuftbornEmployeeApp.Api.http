@@ -1,0 +1,6 @@
+@LuftbornEmployeeApp.Api_HostAddress = http://localhost:5132
+
+GET {{LuftbornEmployeeApp.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

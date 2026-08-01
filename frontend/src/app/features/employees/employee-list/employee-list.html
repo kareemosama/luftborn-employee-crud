@@ -1,0 +1,40 @@
+<div class="list-header">
+  <h2>Employees</h2>
+  <a routerLink="/employees/new" class="btn btn-primary">Add Employee</a>
+</div>
+
+@if (errorMessage()) {
+  <p class="error-message">{{ errorMessage() }}</p>
+}
+
+@if (employees().length === 0) {
+  <p class="empty-state">No employees yet.</p>
+} @else {
+  <table class="employee-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Role</th>
+        <th>Hire Date</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (employee of employees(); track employee.id) {
+        <tr>
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.role }}</td>
+          <td>{{ employee.hireDate }}</td>
+          <td class="actions">
+            <a [routerLink]="['/employees', employee.id, 'edit']" class="btn btn-secondary">Edit</a>
+            <button type="button" class="btn btn-danger" (click)="deleteEmployee(employee)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
