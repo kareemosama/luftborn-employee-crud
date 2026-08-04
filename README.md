@@ -114,14 +114,6 @@ ng build --configuration production
 - Backend output: `backend/LuftbornEmployeeApp.Api/publish/` — a self-contained folder runnable via `dotnet LuftbornEmployeeApp.Api.dll` on any machine with the matching .NET runtime.
 - Frontend output: `frontend/dist/frontend/browser/` — static HTML/JS/CSS, deployable to any static host.
 
-### 2. Run
-
-```bash
-cd publish
-dotnet LuftbornEmployeeApp.Api.dll
-```
-
-Set `ASPNETCORE_ENVIRONMENT=Production` as an environment variable on the host if using an `appsettings.Production.json` override.
 
 ## Testing the API
 
@@ -157,8 +149,5 @@ Username: demo@kareemosamaonsygmail.onmicrosoft.com
 Password: <shared separately — see submission email/message, not committed here>
 ```
 
-On first login, Microsoft will force a password change (standard behavior for admin-set passwords) — just set a new one and continue. You may also see a one-time consent prompt for the `access_as_user` permission — accept it.
 
-## Notes
 
-- ADFS was substituted with Microsoft Entra ID for the reasons above — functionally equivalent for demonstrating claims-based SSO, without requiring a Windows Server domain controller.
