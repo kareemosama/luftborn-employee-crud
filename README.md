@@ -114,18 +114,7 @@ ng build --configuration production
 - Backend output: `backend/LuftbornEmployeeApp.Api/publish/` — a self-contained folder runnable via `dotnet LuftbornEmployeeApp.Api.dll` on any machine with the matching .NET runtime.
 - Frontend output: `frontend/dist/frontend/browser/` — static HTML/JS/CSS, deployable to any static host.
 
-### 2. Choose a topology
-
-**Option A — Two separate hosts** (frontend static host + backend API host, e.g. Azure Static Web Apps + Azure App Service):
-- Edit `dist/frontend/browser/config.json` to the backend's real absolute URL.
-- Edit `publish/appsettings.json` → `Cors:AllowedOrigins` to include the frontend's real deployed URL.
-
-**Option B — Single host** (ASP.NET Core serves the Angular build as static files — no CORS needed):
-- Copy `dist/frontend/browser/*` into the backend's `wwwroot/` folder before/after publish.
-- Add `app.UseStaticFiles();` and `app.MapFallbackToFile("index.html");` in `Program.cs`.
-- Leave `config.json`'s `apiBaseUrl` as a relative `/api` — same-origin, no cross-origin config needed.
-
-### 3. Run
+### 2. Run
 
 ```bash
 cd publish
