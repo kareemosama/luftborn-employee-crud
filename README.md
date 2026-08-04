@@ -125,13 +125,6 @@ With the backend running, open `http://localhost:5132/swagger` and try each endp
 - `PUT /api/employees/{id}` — update (404 if not found, 409 on duplicate email)
 - `DELETE /api/employees/{id}` — delete (204, or 404 if not found)
 
-## Viewing the SQLite database
-
-The database file is at `backend/LuftbornEmployeeApp.Api/luftborn_employees.db`. Open it with:
-- VS Code's **SQLite Viewer** extension, or
-- Visual Studio's **SQLite/SQL Server Compact Toolbox** extension, or
-- [DB Browser for SQLite](https://sqlitebrowser.org/)
-
 ## Single Sign-On (SSO)
 
 ADFS (the recommended IdP in the task brief) requires a Windows Server domain controller, which isn't available on this dev machine (Windows Home edition — no Hyper-V, no domain join). **Microsoft Entra ID** was used instead as the external identity provider — same OIDC/claims-based auth model as ADFS, just cloud-hosted and free to set up.
